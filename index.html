@@ -841,15 +841,21 @@ async function maybeSend(){
 /* ---------- 타이머 (종료 시각 기준, 백그라운드 복귀 시 보정) ---------- */
 const T = {dur:10, label:'일반 10초', pnf:false, running:false, endAt:0, remMs:10000, last:10, id:null};
 let audio = null;
-function beep(f,d){
+function beep(f,d,v,delay,type){
   try{
     if(!audio) audio = new (window.AudioContext||window.webkitAudioContext)();
     if(audio.state==='suspended') audio.resume();
-    const o=audio.createOscillator(), g=audio.createGain(), t=audio.currentTime;
-    o.type='sine'; o.frequency.setValueAtTime(f,t);
-    g.gain.setValueAtTime(.18,t); g.gain.exponentialRampToValueAtTime(.001,t+d);
+    const o=audio.createOscillator(), g=audio.createGain(), t=audio.currentTime+(delay||0), vol=(v===undefined?.18:v);
+    o.type=type||'sine'; o.frequency.setValueAtTime(f,t);
+    g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(vol,t+.01);
+    g.gain.setValueAtTime(vol,t+d*.7); g.gain.exponentialRampToValueAtTime(.001,t+d);
     o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t+d);
   }catch(e){}
+}
+/* 휴식·타이머 종료 알람: 3회 반복(0.9초 간격) × 2음(1046→1318Hz, 0.4초), 볼륨 0.5, 삼각파, 총 약 2.5초 */
+function alarm(){
+  for(let i=0;i<3;i++){ beep(1046,.4,.5,i*.9,'triangle'); beep(1318,.4,.5,i*.9+.22,'triangle'); }
+  buzz([250,100,250,100,250,100,250]);
 }
 function buzz(p){ try{ if(navigator.vibrate) navigator.vibrate(p); }catch(e){} }
 function remSec(){ return T.running ? Math.max(0, Math.ceil((T.endAt-Date.now())/1000)) : Math.ceil(T.remMs/1000); }
@@ -878,7 +884,7 @@ function tick(){
     }
     if(r === 0){
       T.running=false; T.remMs=0; clearInterval(T.id); T.id=null;
-      if(prev - r <= 2){ beep(1046,.35); setTimeout(()=>beep(1318,.35),180); buzz([120,60,120]); }
+      if(prev - r <= 2){ alarm(); }
     }
   }
   drawTimer();
