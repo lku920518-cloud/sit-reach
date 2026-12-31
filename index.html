@@ -648,17 +648,17 @@ function janWorkouts(day){
     tue:{ label:'화 · 하체', title:'반다비 · 화요일',
       text:'웜업 → 제멀 → 데드 → 랙풀 → 보조 하체 → 스트레칭. 머신 첫 주 RPE 6, 이후 7까지. 통증이 있으면 점프·데드·랙풀 제외.'+common,
       list:[J.warm, J.broad4, J.dl, J.rackpull, J.bss, J.legCurl, J.calfraise] },
-    wed:{ label:'수 · 지속주', title:'러닝 · 수요일', kind:'러닝',
-      text:'지속주 6km, 평균 심박 150 이하. 초반 내리막은 참습니다. 비가 오면 러닝머신(경사 1%).'+common,
+    wed:{ label:'수 · 지속주+코어', title:'러닝 + 코어 · 수요일', kind:'러닝',
+      text:'지속주 6km, 평균 심박 150 이하. 초반 내리막은 참습니다. 코어는 달리기 뒤에. 비가 오면 러닝머신(경사 1%).'+common,
       list:[more(EX.longrun, { rx:'지속주 6km (평균 심박 150 이하)', sets:['지속주 6km 완료 (평균 심박 150 이하)'], prog:'거리 유지.',
         cue:'초반 내리막에서는 속도가 붙어도 참고 보폭을 줄입니다. 심박 150 이하 유지가 우선입니다.',
-        err:'초반 내리막 과속 → 후반에 페이스가 무너집니다. 마지막 스퍼트는 하지 않습니다.' })] },
+        err:'초반 내리막 과속 → 후반에 페이스가 무너집니다. 마지막 스퍼트는 하지 않습니다.' }), J.situp15, J.lyingLeg, J.plank] },
     thu:{ label:'목 · 당기기', title:'반다비 · 목요일',
       text:'웜업 → 당기기 → 스트레칭. 머신 첫 주 RPE 6, 이후 7까지. Y레이즈·페이스풀은 어깨 으쓱 금지.'+common,
       list:[J.row, J.pullThu, J.lat, J.seated, J.revDeck, J.face, J.yraise] },
-    fri:{ label:'금 · 턴+인터벌', title:'러닝 + 코어 · 금요일', kind:'러닝',
-      text:'웜업 → 왕복 턴 → 400m 인터벌 → 코어 → 전완.'+common,
-      list:[J.shuttle, J.interval, J.situp15, J.lyingLeg, J.revCurl, J.plank] },
+    fri:{ label:'금 · 턴+인터벌', title:'러닝 · 금요일', kind:'러닝',
+      text:'웜업 → 왕복 턴 → 400m 인터벌 → 전완.'+common,
+      list:[J.shuttle, J.interval, J.revCurl] },
     sat:sat
   };
 }
